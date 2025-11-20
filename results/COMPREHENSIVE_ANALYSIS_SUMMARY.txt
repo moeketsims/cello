@@ -1,0 +1,89 @@
+
+COMPREHENSIVE BAYESIAN HIERARCHICAL MODEL ANALYSIS - SUMMARY REPORT
+========================================================================
+
+1. DATASET
+----------
+   Total Matches: 751
+   Date Range: 2016-08-13 to 2018-12-03
+   Teams: 44
+   Outcomes: Home Win=359 (47.8%),
+            Draw=179 (23.8%),
+            Away Win=213 (28.4%)
+
+2. MODEL SPECIFICATION
+----------------------
+   Type: Hierarchical Bayesian Multinomial Logistic Regression
+   Hierarchy: 3 levels (population, team, match)
+   Features: 8 continuous + 88 team indicators = 57 total
+   Parameters: 312 free parameters
+
+3. POSTERIOR INFERENCE
+----------------------
+   Sampler: NUTS (No-U-Turn Sampler)
+   Chains: 4
+   Draws per chain: 2,000
+   Tuning iterations: 1,000
+   Sampling time: 54.9 seconds
+   Total posterior samples: 8000
+
+4. CONVERGENCE DIAGNOSTICS
+--------------------------
+   Mean R̂: 1.0003
+   Max R̂: 1.0021
+   Min Bulk ESS: 5621
+   Min Tail ESS: 4534
+   Divergent transitions: 0
+   Status: ✓ EXCELLENT CONVERGENCE
+
+5. MODEL PERFORMANCE
+--------------------
+   Overall Accuracy: 0.6019 (60.2%)
+   Baseline Accuracy: 0.4780 (47.8%)
+   Improvement: 0.1238
+
+   By Outcome:
+   - Home Win: Precision=0.622, Recall=0.838, F1=0.714
+   - Draw:     Precision=0.345, Recall=0.106, F1=0.162
+   - Away Win: Precision=0.623, Recall=0.620, F1=0.621
+
+   Probabilistic Metrics:
+   - Brier Score: 0.5004
+   - Log Loss: 0.8483
+
+6. UNCERTAINTY QUANTIFICATION
+------------------------------
+   Epistemic Uncertainty: 0.0117 (1.3% of total)
+   Aleatoric Uncertainty: 0.8894 (98.7% of total)
+   Total Uncertainty: 0.9011
+
+   Interpretation: High aleatoric uncertainty indicates substantial irreducible randomness in match outcomes.
+
+7. POSTERIOR PREDICTIVE CHECKS
+-------------------------------
+   Posterior predictive p-value: 1.000
+   Status: ⚠ Potential model misspecification
+
+8. KEY FINDINGS
+---------------
+   ✓ Model achieves 60.2% accuracy, substantially exceeding baseline (47.8%)
+   ✓ Excellent MCMC convergence with all R̂ < 1.01
+   ✓ Most influential features: DiffPts, ATP, ATGD
+   ⚠ Draw prediction remains challenging (Recall=10.6%)
+   ✓ Aleatoric uncertainty dominates (99%), indicating fundamental match unpredictability
+
+9. OUTPUTS GENERATED
+--------------------
+   Tables: 10 comprehensive CSV tables in results/tables/
+   Figures: 11 publication-quality figures in results/figures/
+   Trace: Posterior samples saved to results/trace.nc
+
+10. COMPUTATION
+---------------
+    Total analysis time: 1.6 minutes
+    Random seed: 42
+    Reproducible: Yes
+
+========================================================================
+Analysis completed successfully at 2025-11-18 10:22:01
+========================================================================

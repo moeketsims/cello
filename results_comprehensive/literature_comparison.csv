@@ -1,0 +1,6 @@
+Source,Method,Accuracy,Draw_Recall,Notes
+Constantinou & Fenton (2012),Bayesian Networks,52-55%,15-20%,EPL data with betting markets
+Tax & Joustra (2015),Random Forest,53.6%,20-25%,Dutch Eredivisie
+Baio & Blangiardo (2010),Hierarchical Poisson,50-52%,N/A,Goal-based modeling
+Baseline,Always predict HW,47.4%,0%,Naive baseline
+Our Bayesian Stacking (NOVEL),Outcome-Specific Stacking,53.8%,0.0%,First application of Bayesian stacking

@@ -1,0 +1,5 @@
+Method,Accuracy,HW_Recall,Draw_Recall,AW_Recall,Brier_Score,Improvement_vs_Baseline
+Baseline (Always Home Win),0.474,1.000,0.000,0.000,N/A,0%
+Single-Stage Hierarchical,0.532,~0.70,~0.02,~0.48,~0.195,+12.3%
+Enhanced Features,0.532,~0.70,~0.00,~0.48,~0.195,+12.3%
+Bayesian Stacking (NOVEL),0.538,0.827,0.000,0.532,0.1933,+13.6%

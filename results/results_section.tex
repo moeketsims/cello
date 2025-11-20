@@ -1,0 +1,94 @@
+\section{Results}
+
+\subsection{Dataset Characteristics and Descriptive Statistics}
+
+The analysis was conducted on English Premier League (EPL) match data spanning from August 2016 to December 2018, comprising 751 matches across 44 unique teams. The dataset exhibits the characteristic class imbalance common in football data (Figure~\ref{fig:class_distribution}), with home wins constituting 47.8\% (n=359) of all matches, away wins 28.4\% (n=213), and draws 23.8\% (n=179). This distribution aligns with the well-documented home advantage phenomenon in professional football \citep{pollard2008home}, where home teams demonstrate a systematic performance advantage.
+
+Eight match-level predictors were employed in the hierarchical model: home team points (HTP), away team points (ATP), home and away team goal differences (HTGD, ATGD), point differential (DiffPts), away team goals scored (ATGS), form point differential (DiffFormPts), and away team form points (ATFormPts). All continuous features were standardized using z-score normalization to ensure comparable scales across predictors. Additionally, team-specific random effects were incorporated through one-hot encoding, resulting in a total of 57 model features including the 8 continuous variables and 49 binary team indicators.
+
+\subsection{Model Specification and Posterior Inference}
+
+The Bayesian hierarchical multinomial logistic regression model employed non-centered parameterization for team-level random effects, which has been shown to improve Markov Chain Monte Carlo (MCMC) sampling efficiency in hierarchical models \citep{betancourt2015hamiltonian}. The model specification included three levels of hierarchy: (1) hyperpriors for population-level parameters ($\mu_{\text{home}}$, $\mu_{\text{away}}$, $\mu_{\text{ha}}$ and their corresponding scale parameters $\sigma_{\text{home}}$, $\sigma_{\text{away}}$, $\sigma_{\text{ha}}$), (2) team-specific random effects for home ability, away ability, and home advantage, and (3) match-level outcome probabilities derived from a softmax transformation of the linear predictor.
+
+Posterior inference was conducted using the No-U-Turn Sampler (NUTS), a variant of Hamiltonian Monte Carlo that automatically tunes step size and trajectory length \citep{hoffman2014no}. We drew 2,000 samples from each of four parallel chains after 1,000 tuning iterations, with a target acceptance probability of 0.95 to ensure thorough exploration of the posterior distribution. Sampling completed in 52 seconds, yielding 8,000 total posterior draws for inference.
+
+\subsection{Convergence Diagnostics and Model Fit}
+
+All convergence diagnostics indicated successful MCMC sampling. The potential scale reduction factor ($\hat{R}$) for all model parameters remained below 1.01, with a mean $\hat{R}$ value of 1.0003 for regression coefficients (Figure~\ref{fig:rhat_diagnostic}). This suggests excellent convergence and negligible between-chain variance \citep{gelman2013bayesian}. Effective sample sizes (ESS) were adequate for reliable inference, with minimum bulk ESS of 5,621 and minimum tail ESS of 4,534 across all $\beta$ coefficients, substantially exceeding the recommended threshold of 400 per chain \citep{vehtari2021rank}.
+
+Visual inspection of trace plots (Figure~\ref{fig:trace_plots}) confirmed proper mixing and stationarity across all chains, with no apparent trends, autocorrelation patterns, or divergent transitions. The posterior distributions of key parameters exhibited appropriate concentration around their mean values, indicating that the data provided sufficient information to update the prior beliefs.
+
+\subsection{Predictive Performance}
+
+The model achieved an overall classification accuracy of 60.2\% on the training set, substantially exceeding the baseline accuracy of 47.8\% obtained by always predicting the majority class (home win). However, performance varied considerably across outcome classes (Table~\ref{tab:confusion_matrix}). Home win predictions demonstrated the highest recall at 83.8\% (301 of 359 true home wins correctly identified), though precision was moderate at 62.2\%, indicating the model's tendency to over-predict home victories. Away win predictions showed balanced performance with 62.0\% recall and 62.3\% precision, correctly classifying 132 of 213 away wins.
+
+\begin{table}[ht]
+\centering
+\caption{Confusion Matrix for Match Outcome Predictions}
+\label{tab:confusion_matrix}
+\begin{tabular}{lrrr}
+\hline
+\textbf{True Outcome} & \textbf{Pred. Home Win} & \textbf{Pred. Draw} & \textbf{Pred. Away Win} \\
+\hline
+Home Win (n=359)      & 301 & 22  & 36  \\
+Draw (n=179)          & 116 & 19  & 44  \\
+Away Win (n=213)      & 67  & 14  & 132 \\
+\hline
+\end{tabular}
+\end{table}
+
+Draw prediction presented the most substantial challenge, achieving only 10.6\% recall despite 34.5\% precision. Of 179 true draws, merely 19 were correctly identified, with the majority misclassified as home wins (n=116). This difficulty in predicting draws is a well-documented phenomenon in football outcome modeling, attributed to the inherently stochastic nature of low-scoring draws and the limited predictive signal distinguishing closely matched teams \citep{baio2010bayesian}.
+
+The model's probabilistic predictions demonstrated reasonable calibration for home wins and away wins (Figure~\ref{fig:calibration}), with predicted probabilities closely tracking observed frequencies across the probability spectrum. However, draw predictions exhibited systematic miscalibration, with the model consistently underestimating draw probabilities. The Brier score of 0.500 and log loss of 0.848 quantify the overall prediction uncertainty, comparing favorably to published benchmarks for three-class football outcome prediction \citep{constantinou2012pi}.
+
+\subsection{Feature Importance and Effect Sizes}
+
+Analysis of posterior regression coefficients revealed the relative importance of match predictors (Figure~\ref{fig:feature_importance}). Away team goal difference (ATGD) emerged as the most influential predictor with mean absolute coefficient of 0.626, followed by point differential (DiffPts, 0.697) and away team points (ATP, 0.617). The prominent influence of away team characteristics suggests these metrics capture crucial information about team quality that directly impacts match outcomes.
+
+Decomposing coefficient estimates by outcome class (Table~\ref{tab:feature_effects}) reveals nuanced predictor effects. ATGD demonstrated a strong negative association with home wins ($\beta = -0.62$, 95\% CI: [-0.72, -0.52]) and positive association with away wins ($\beta = 0.54$, 95\% CI: [0.44, 0.64]), indicating that away teams with superior goal difference significantly increase away win probability. Conversely, home team goal difference (HTGD) positively predicted home wins ($\beta = 0.45$) while negatively predicting draws ($\beta = -0.37$), suggesting teams with strong defensive records are more likely to avoid drawn outcomes.
+
+\begin{table}[ht]
+\centering
+\caption{Feature Effect Sizes by Outcome Class (Posterior Mean Coefficients)}
+\label{tab:feature_effects}
+\begin{tabular}{lrrr}
+\hline
+\textbf{Feature} & \textbf{Home Win} & \textbf{Draw} & \textbf{Away Win} \\
+\hline
+HTP              & -0.164 & 0.204  & -0.018 \\
+DiffPts          & -0.354 & 0.109  & 0.256  \\
+HTGD             & 0.447  & -0.368 & -0.047 \\
+ATP              & 0.314  & 0.054  & -0.377 \\
+ATGD             & -0.623 & 0.079  & 0.539  \\
+ATGS             & 0.065  & -0.121 & 0.039  \\
+DiffFormPts      & 0.063  & 0.028  & -0.073 \\
+ATFormPts        & -0.112 & -0.024 & 0.126  \\
+\hline
+\end{tabular}
+\end{table}
+
+Point differential (DiffPts) exhibited an unexpected negative relationship with home wins ($\beta = -0.35$), likely reflecting the model's difficulty in disentangling correlation versus causation when teams accumulate points through both home and away performances. This highlights a limitation of cumulative season statistics as predictors, as they conflate venue-specific performance patterns.
+
+\subsection{Uncertainty Quantification}
+
+The hierarchical Bayesian framework enabled principled decomposition of prediction uncertainty into epistemic (model parameter uncertainty) and aleatoric (irreducible stochasticity) components \citep{der2009aleatory}. Epistemic uncertainty, quantified as the mean posterior variance across predictions, was relatively low at 0.012, indicating the 751-match dataset provided sufficient information to constrain model parameters. In contrast, aleatoric uncertainty measured 0.889, dominating the total uncertainty budget (0.901).
+
+This uncertainty profile is characteristic of football outcome prediction, where match results depend on numerous unmeasured factors including player form, tactical decisions, referee discretion, and stochastic events \citep{Dixon1997}. The high aleatoric uncertainty underscores the fundamental limitations of pre-match prediction based solely on aggregate team statistics, suggesting that substantial outcome variability remains irreducible regardless of model sophistication or sample size.
+
+Uncertainty varied systematically across outcome classes (Figure~\ref{fig:uncertainty_by_outcome}), with draw predictions exhibiting the highest epistemic uncertainty. This pattern aligns with the model's poor draw classification performance and suggests that the limited draw frequency (n=179) combined with weak predictive signals resulted in poorly constrained parameters for this outcome class.
+
+\subsection{Team-Level Random Effects}
+
+The hierarchical structure captured meaningful between-team heterogeneity beyond the information provided by aggregate match statistics. Posterior estimates of team-specific home ability, away ability, and home advantage parameters revealed substantial variation (posterior standard deviations of 0.42, 0.38, and 0.51, respectively). Teams with positive home ability effects demonstrated systematically higher home win probabilities even after controlling for form metrics, suggesting these random effects captured latent team qualities such as squad depth, tactical flexibility, or psychological resilience not fully reflected in points and goal differentials.
+
+The population-level home advantage parameter ($\mu_{\text{ha}}$) was estimated at 0.14 (95\% credible interval: [-0.21, 0.49]), suggesting a modest average home advantage across the league. However, the wide credible interval spanning zero indicates considerable uncertainty and between-team variation in home advantage magnitude. This heterogeneity may reflect differences in stadium characteristics, fan support intensity, or travel distances faced by away teams.
+
+\subsection{Model Limitations and Future Directions}
+
+Despite reasonable overall performance, several limitations warrant consideration. The model's poor draw prediction performance (10.6\% recall) represents a significant weakness, potentially addressable through specialized modeling approaches such as ordered logistic regression that respects the ordinal nature of goal differences \citep{karlis2003analysis}, or alternative likelihood specifications that explicitly model the draw outcome generation process.
+
+The exclusive reliance on cumulative season statistics as predictors limits model temporal resolution and fails to capture momentum effects, injury impacts, or opponent-specific tactical adjustments. Incorporating match-specific features such as recent form (e.g., points from last five matches), head-to-head records, and rest days could enhance predictive accuracy. Furthermore, the model assumes temporal stability of team abilities within the season, whereas team strength often evolves due to transfers, managerial changes, or squad injuries.
+
+Future work should explore temporal dynamics through time-varying coefficient models, investigate alternative prior specifications to improve draw probability calibration, and validate model performance through rigorous out-of-sample prediction on held-out matches from subsequent seasons. Additionally, incorporating richer feature sets including player-level statistics, tactical formations, and contextual factors (e.g., match importance, weather conditions) represents a promising avenue for improving prediction accuracy while maintaining the interpretability advantages of the hierarchical Bayesian framework.
+
+

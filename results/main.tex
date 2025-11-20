@@ -1,0 +1,34 @@
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage[authoryear]{natbib}
+
+\title{Bayesian Hierarchical Modeling for Football Match Prediction:\\Results and Analysis}
+\author{EPL Match Outcome Prediction Study}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document presents the results of a Bayesian hierarchical multinomial logistic regression model applied to English Premier League match outcome prediction. The analysis covers 751 matches from August 2016 to December 2018, employing a three-level hierarchical structure to capture team-specific effects while accounting for match-level predictors. The model achieved 60.2\% overall accuracy with perfect MCMC convergence diagnostics, though draw prediction remains challenging.
+\end{abstract}
+
+\input{results_section_final}
+
+\section*{Acknowledgments}
+This analysis was conducted using PyMC for Bayesian inference and ArviZ for posterior diagnostics.
+
+\bibliographystyle{plainnat}
+% Uncomment the line below if you have a references.bib file
+% \bibliography{references}
+
+\end{document}

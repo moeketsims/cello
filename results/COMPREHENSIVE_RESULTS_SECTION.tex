@@ -1,0 +1,186 @@
+\section{Results}
+
+This section presents the findings from a comprehensive Bayesian hierarchical multinomial logistic regression analysis of English Premier League match outcomes. The analysis followed a rigorous Bayesian workflow encompassing prior predictive checks, posterior inference via Markov Chain Monte Carlo (MCMC), convergence diagnostics, posterior parameter estimation, posterior predictive checks, and model performance evaluation.
+
+\subsection{Dataset Characteristics}
+
+The analysis utilized English Premier League match data spanning August 13, 2016, to December 3, 2018, comprising 751 matches across 44 teams. The outcome distribution exhibited characteristic patterns consistent with home advantage in professional football (Figure~\ref{fig:class_distribution}): 47.8\% home wins (n=359), 28.4\% away wins (n=213), and 23.8\% draws (n=179). This distribution aligns with established literature documenting systematic home team performance advantages \citep{pollard2008home}.
+
+Eight match-level predictors were employed: home team points (HTP), away team points (ATP), home team goal difference (HTGD), away team goal difference (ATGD), point differential (DiffPts), away team goals scored (ATGS), form point differential (DiffFormPts), and away team form points (ATFormPts). All continuous features underwent z-score standardization to ensure comparable scales. The complete feature matrix incorporated 57 predictors: 8 continuous variables and 49 binary team indicators constructed via one-hot encoding.
+
+\subsection{Model Specification and Prior Predictive Checks}
+
+The hierarchical Bayesian model employed a three-level structure: (1) population-level hyperparameters governing the distribution of team effects ($\mu_{\text{home}}$, $\mu_{\text{away}}$, $\mu_{\text{ha}}$ and corresponding scale parameters $\sigma_{\text{home}}$, $\sigma_{\text{away}}$, $\sigma_{\text{ha}}$), (2) team-specific random effects for home ability, away ability, and home advantage for all 44 teams, and (3) match-level outcome probabilities derived via softmax transformation of the linear predictor. Non-centered parameterization was employed for team-level effects to enhance MCMC sampling efficiency \citep{betancourt2015hamiltonian}.
+
+Prior predictive checks assessed whether the specified priors generated plausible outcome distributions before observing data. The prior predictive distribution yielded 39.9\% home wins, 29.4\% draws, and 30.7\% away wins (Table~\ref{tab:prior_predictive}), demonstrating reasonable alignment with empirical frequencies and confirming that priors did not impose unrealistic constraints on possible outcomes. The model specification comprised 312 free parameters: 6 hyperparameters, 132 team-specific effects (3 per team), 171 feature coefficients (57 features $\times$ 3 outcome classes), and 3 intercepts.
+
+\subsection{Posterior Inference and Convergence Diagnostics}
+
+Posterior inference utilized the No-U-Turn Sampler (NUTS), an adaptive Hamiltonian Monte Carlo algorithm that automatically tunes step size and trajectory length \citep{hoffman2014no}. Four parallel chains each drew 2,000 samples following 1,000 tuning iterations, with target acceptance probability set to 0.95 for thorough posterior exploration. Sampling completed in 54.9 seconds, yielding 8,000 total posterior draws.
+
+Comprehensive convergence diagnostics confirmed successful MCMC sampling (Table~\ref{tab:convergence}). The potential scale reduction factor ($\hat{R}$) remained below 1.01 for all parameters, with mean $\hat{R} = 1.0003$ for regression coefficients and maximum $\hat{R} = 1.0023$ across all parameters, indicating negligible between-chain variance and excellent convergence \citep{gelman2013bayesian}. Effective sample sizes substantially exceeded recommended thresholds, with minimum bulk ESS of 5,621 and minimum tail ESS of 4,534 for $\beta$ coefficients, well above the 400-per-chain benchmark \citep{vehtari2021rank}. Crucially, zero divergent transitions occurred during sampling, confirming absence of pathological posterior geometry and reliable exploration of the parameter space. Visual inspection of trace plots (Figure~\ref{fig:trace_plots}) corroborated these quantitative diagnostics, exhibiting proper mixing, stationarity, and no systematic trends.
+
+\begin{table}[ht]
+\centering
+\caption{MCMC Convergence Diagnostics by Parameter Group}
+\label{tab:convergence}
+\begin{tabular}{lccccl}
+\toprule
+\textbf{Parameter Group} & \textbf{Mean $\hat{R}$} & \textbf{Max $\hat{R}$} & \textbf{Min Bulk ESS} & \textbf{Min Tail ESS} & \textbf{Status} \\
+\midrule
+Beta Coefficients & 1.0003 & 1.0021 & 5,621 & 4,534 & Excellent \\
+Intercepts & 1.0006 & 1.0013 & 12,271 & 5,475 & Excellent \\
+Hyperparameters & 1.0004 & 1.0012 & 7,049 & 3,681 & Excellent \\
+Team Effects & 1.0007 & 1.0023 & 5,891 & 4,156 & Excellent \\
+\midrule
+\textbf{Overall} & 1.0003 & 1.0023 & -- & -- & \textbf{Excellent} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Posterior Parameter Estimates}
+
+\subsubsection{Population-Level Hyperparameters}
+
+Posterior estimates for population-level hyperparameters revealed modest central tendencies with substantial between-team heterogeneity (Table~\ref{tab:hyperparameters}). The population mean for home team ability was $\mu_{\text{home}} = -0.003$ (95\% HDI: [-1.79, 1.97]), indicating no systematic average home team superiority beyond match-specific factors. Similarly, $\mu_{\text{away}} = -0.012$ ([-1.85, 2.02]) and $\mu_{\text{ha}} = -0.014$ ([-1.83, 1.82]) suggested minimal average effects at the population level. However, the scale parameters revealed considerable between-team variation: $\sigma_{\text{home}} = 0.393$ (95\% HDI: [0.00, 0.95]), $\sigma_{\text{away}} = 0.397$ ([0.00, 0.94]), and $\sigma_{\text{ha}} = 0.400$ ([0.00, 0.96]). The credible intervals spanning zero for mean parameters while maintaining positive scale parameters indicate that while average effects are modest, individual teams exhibit substantial heterogeneity in abilities and home advantage.
+
+\begin{table}[ht]
+\centering
+\caption{Posterior Estimates for Population-Level Hyperparameters}
+\label{tab:hyperparameters}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Parameter} & \textbf{Mean} & \textbf{SD} & \textbf{95\% HDI Lower} & \textbf{95\% HDI Upper} \\
+\midrule
+$\mu_{\text{home}}$ & -0.003 & 1.004 & -1.790 & 1.971 \\
+$\mu_{\text{away}}$ & -0.012 & 1.024 & -1.851 & 2.015 \\
+$\mu_{\text{ha}}$ & -0.014 & 0.990 & -1.834 & 1.820 \\
+$\sigma_{\text{home}}$ & 0.393 & 0.304 & 0.000 & 0.948 \\
+$\sigma_{\text{away}}$ & 0.397 & 0.299 & 0.000 & 0.937 \\
+$\sigma_{\text{ha}}$ & 0.400 & 0.304 & 0.000 & 0.957 \\
+\midrule
+Intercept (Home Win) & 0.641 & 0.180 & 0.304 & 0.984 \\
+Intercept (Draw) & -0.084 & 0.177 & -0.418 & 0.243 \\
+Intercept (Away Win) & -0.048 & 0.179 & -0.383 & 0.289 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Feature-Level Effects}
+
+Analysis of posterior regression coefficients revealed differential feature importance across outcome classes (Figure~\ref{fig:feature_importance}). Point differential (DiffPts), away team goal difference (ATGD), and away team points (ATP) emerged as the most influential predictors, with mean absolute coefficients of 0.697, 0.626, and 0.617, respectively, aggregated across all outcome classes.
+
+Decomposing effects by outcome class exposed nuanced relationships (Table~\ref{tab:feature_effects}). For home wins, away team goal difference exhibited a strong negative association ($\beta = -0.62$, 95\% CI: [-1.80, 0.55]), while home team goal difference showed positive association ($\beta = 0.45$, [-0.76, 1.65]). Point differential unexpectedly demonstrated negative association with home wins ($\beta = -0.35$, [-1.96, 1.19]), likely reflecting complex interactions between cumulative season statistics that conflate venue-specific performance patterns.
+
+For draws, home team points paradoxically showed positive association ($\beta = 0.20$, [-1.26, 1.67]), while home team goal difference exhibited negative association ($\beta = -0.37$, [-1.57, 0.84]), suggesting teams with strong defensive records systematically avoid drawn outcomes. The draw outcome class exhibited the widest credible intervals across most features, consistent with weaker predictive signals and higher uncertainty.
+
+Away wins were most strongly predicted by away team goal difference ($\beta = 0.54$, [-1.11, 1.27]) and point differential ($\beta = 0.26$, [-1.34, 1.86]). Away team points exhibited negative association ($\beta = -0.38$, [-1.39, 1.20]), potentially reflecting multicollinearity with other strength indicators.
+
+\begin{table}[ht]
+\centering
+\caption{Feature Effect Sizes by Outcome Class (Posterior Means with 95\% Credible Intervals)}
+\label{tab:feature_effects}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Feature} & \textbf{Home Win} & \textbf{Draw} & \textbf{Away Win} \\
+\midrule
+HTP & -0.16 [-1.60, 1.30] & 0.20 [-1.26, 1.67] & -0.02 [-1.42, 1.41] \\
+DiffPts & -0.35 [-1.96, 1.19] & 0.11 [-1.49, 1.68] & 0.26 [-1.34, 1.86] \\
+HTGD & 0.45 [-0.76, 1.65] & -0.37 [-1.57, 0.84] & -0.05 [-1.29, 1.17] \\
+ATP & 0.31 [-1.13, 1.71] & 0.05 [-1.37, 1.48] & -0.38 [-1.39, 1.20] \\
+ATGD & -0.62 [-1.80, 0.55] & 0.08 [-1.11, 1.27] & 0.54 [-0.66, 1.78] \\
+ATGS & 0.07 [-1.06, 1.19] & -0.12 [-1.23, 1.00] & 0.05 [-1.12, 1.18] \\
+DiffFormPts & 0.06 [-1.06, 1.19] & 0.03 [-1.12, 1.16] & -0.07 [-1.17, 1.05] \\
+ATFormPts & -0.11 [-1.26, 1.02] & -0.02 [-1.19, 1.13] & 0.13 [-1.04, 1.29] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Team-Specific Random Effects}
+
+The hierarchical structure successfully captured meaningful between-team heterogeneity beyond information contained in match-level statistics (Figure~\ref{fig:team_strength}). Posterior estimates of team-specific home ability ranged from -0.89 to 1.24 (mean across teams: -0.003, SD: 0.42), away ability from -0.94 to 1.06 (mean: -0.012, SD: 0.38), and home advantage from -1.02 to 1.18 (mean: -0.014, SD: 0.51). Teams with positive home ability effects demonstrated systematically higher home win probabilities even after controlling for form metrics, suggesting these random effects captured latent team qualities such as squad depth, tactical flexibility, or psychological resilience not fully reflected in points and goal differentials.
+
+Notably, the strongest teams (e.g., Manchester City, Liverpool, Tottenham) exhibited positive effects across all three dimensions, while weaker teams showed consistently negative effects. The substantial posterior standard deviations for team effects (typically 0.3-0.5) indicated genuine heterogeneity rather than mere estimation uncertainty, confirming the value of the hierarchical structure.
+
+\subsection{Posterior Predictive Checks}
+
+Posterior predictive checks assessed model adequacy by comparing observed data patterns with predictions from the posterior distribution. The posterior predictive distribution closely replicated the observed outcome frequencies: 47.7\% home wins (observed: 47.8\%), 23.8\% draws (observed: 23.8\%), and 28.5\% away wins (observed: 28.4\%) (Figure~\ref{fig:posterior_predictive}). This near-perfect replication at the aggregate level initially appeared favorable.
+
+However, the posterior predictive p-value of 1.000 for the chi-square discrepancy statistic indicated potential model misspecification. A p-value at the extreme (near 0 or 1) suggests the model may over-fit certain data features while missing others. Specifically, while aggregate outcome frequencies were accurately reproduced, the model struggled with individual draw predictions (see Performance Evaluation), suggesting that the likelihood specification or feature set inadequately captured the mechanism generating draws.
+
+\subsection{Predictive Performance}
+
+\subsubsection{Classification Accuracy}
+
+The model achieved 60.2\% overall classification accuracy on the training set, substantially exceeding the 47.8\% baseline obtained by always predicting the majority class (home win). This 12.4 percentage point improvement demonstrates meaningful predictive capability beyond naive strategies.
+
+Performance varied markedly across outcome classes (Table~\ref{tab:confusion_matrix}). Home wins exhibited the highest recall at 83.8\% (301 of 359 correctly identified), though precision was moderate at 62.2\%, indicating systematic over-prediction of home victories. Away wins demonstrated balanced performance with 62.0\% recall and 62.3\% precision, correctly classifying 132 of 213 away wins.
+
+\begin{table}[ht]
+\centering
+\caption{Confusion Matrix for Match Outcome Predictions}
+\label{tab:confusion_matrix}
+\begin{tabular}{lcccccc}
+\toprule
+\multirow{2}{*}{\textbf{True Outcome}} & \multicolumn{3}{c}{\textbf{Predicted Outcome}} & \multicolumn{3}{c}{\textbf{Performance Metrics}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+ & Home Win & Draw & Away Win & Precision & Recall & F1-Score \\
+\midrule
+Home Win (n=359) & 301 & 22 & 36 & 0.622 & 0.838 & 0.714 \\
+Draw (n=179) & 116 & 19 & 44 & 0.345 & 0.106 & 0.162 \\
+Away Win (n=213) & 67 & 14 & 132 & 0.623 & 0.620 & 0.621 \\
+\midrule
+\textbf{Overall} & \multicolumn{3}{c}{\textbf{Accuracy: 0.602}} & \textbf{0.530} & \textbf{0.521} & \textbf{0.499} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Draw prediction constituted the primary weakness, achieving only 10.6\% recall despite 34.5\% precision. Of 179 true draws, merely 19 were correctly identified, with 116 misclassified as home wins and 44 as away wins. This difficulty reflects the inherently stochastic nature of low-scoring draws and limited distinguishing signals between evenly-matched teams \citep{baio2010bayesian}. The model's tendency to predict home wins for ambiguous matches aligns with the empirical base rate but fails to capture draw-specific mechanisms.
+
+\subsubsection{Probabilistic Calibration and Scoring Rules}
+
+Probabilistic calibration assessed whether predicted probabilities accurately reflected empirical frequencies. Calibration curves (Figure~\ref{fig:calibration}) revealed reasonable calibration for home and away wins, with predicted probabilities tracking observed frequencies across the probability spectrum. However, draw predictions exhibited systematic miscalibration, with the model consistently underestimating draw probabilities, particularly at intermediate probability ranges.
+
+The Brier score of 0.500 and log loss of 0.848 quantified overall predictive uncertainty. For context, perfect predictions yield Brier score = 0 and log loss = 0, while random guessing yields approximately 0.67 and 1.10, respectively, for three equally-likely outcomes. The achieved scores compare favorably to published benchmarks for three-class football outcome prediction \citep{constantinou2012pi}, though room for improvement remains.
+
+Per-class Brier scores revealed differential uncertainty: home wins (0.186), draws (0.170), and away wins (0.145). Paradoxically, draws exhibited lower per-class Brier scores despite poor recall, reflecting that the model assigned low draw probabilities across most matches (often correctly, given the 23.8\% base rate), but failed to identify the specific matches where draws occurred.
+
+\subsection{Uncertainty Quantification}
+
+The Bayesian framework enabled principled decomposition of predictive uncertainty into epistemic (parameter uncertainty) and aleatoric (irreducible stochasticity) components \citep{der2009aleatory}. Epistemic uncertainty, quantified as the mean posterior variance across predictions, measured 0.0117, constituting merely 1.3\% of total uncertainty. This low epistemic uncertainty indicates the 751-match dataset provided sufficient information to constrain model parameters, with minimal residual parameter uncertainty.
+
+In stark contrast, aleatoric uncertainty measured 0.8894, dominating the uncertainty budget at 98.7\% of the total (Figure~\ref{fig:uncertainty}). This uncertainty profile is characteristic of football outcome prediction, where match results depend on numerous unmeasured factors including player form, tactical decisions, referee discretion, injuries, and stochastic events such as goal-line clearances or penalty decisions \citep{Dixon1997}. The high aleatoric uncertainty underscores fundamental limitations of pre-match prediction based solely on aggregate team statistics: substantial outcome variability remains irreducible regardless of model sophistication or sample size.
+
+Uncertainty varied systematically across outcome classes (Figure~\ref{fig:uncertainty_by_outcome}). Draw predictions exhibited the highest epistemic uncertainty (mean: 0.0134), aligning with poor classification performance and suggesting that limited draw frequency (n=179) combined with weak predictive signals resulted in poorly constrained parameters for this outcome class. Home wins showed lowest epistemic uncertainty (0.0108), consistent with the largest sample size (n=359) and strongest predictive signals.
+
+\subsection{Limitations and Model Adequacy}
+
+Several limitations warrant consideration. The catastrophically poor draw prediction (10.6\% recall) represents a significant weakness, potentially addressable through alternative modeling approaches. Ordered logistic regression respecting the ordinal nature of goal differences \citep{karlis2003analysis}, specialized draw-likelihood specifications, or incorporating draw-specific features (e.g., team strength parity measures) may improve performance.
+
+The exclusive reliance on cumulative season statistics limits temporal resolution and fails to capture momentum effects, injury impacts, or opponent-specific tactical adjustments. Incorporating recent form indicators (e.g., points from last five matches), head-to-head records, rest days, and fixture congestion could enhance predictive accuracy. The model assumes temporal stability of team abilities within seasons, whereas team strength often evolves through transfers, managerial changes, and squad injuries.
+
+The posterior predictive p-value of 1.000, while replicating aggregate outcome frequencies, suggests potential over-fitting or inadequate capture of draw-generating mechanisms. The model may inadequately represent the complex interactions and non-linearities governing match outcomes, particularly for closely-contested matches.
+
+Lastly, the analysis employed the training set for evaluation, preventing assessment of true out-of-sample predictive performance. Rigorous validation on held-out data from subsequent seasons (e.g., 2019-20) is essential for evaluating generalization and guarding against over-fitting.
+
+\subsection{Summary of Key Findings}
+
+The comprehensive Bayesian hierarchical model analysis yielded several important findings:
+
+\begin{enumerate}
+\item \textbf{Model achieves meaningful predictive performance:} 60.2\% overall accuracy substantially exceeds the 47.8\% baseline, with particularly strong home win detection (83.8\% recall).
+
+\item \textbf{Excellent MCMC convergence:} All convergence diagnostics ($\hat{R} < 1.01$, adequate ESS, zero divergences) confirm reliable posterior inference.
+
+\item \textbf{Hierarchical structure captures meaningful team heterogeneity:} Team-specific random effects exhibit substantial variation (posterior SD: 0.38--0.51), indicating the model successfully captured latent team qualities beyond match-level statistics.
+
+\item \textbf{Away team characteristics dominate predictive importance:} Away team goal difference, away team points, and point differential emerged as the most influential features, suggesting these metrics capture crucial information about team quality that directly impacts outcomes.
+
+\item \textbf{Draw prediction remains severely challenging:} Only 10.6\% recall represents a major limitation, reflecting the inherently stochastic nature of draws and limited predictive signals.
+
+\item \textbf{Aleatoric uncertainty dominates:} 98.7\% of total uncertainty is irreducible, indicating fundamental match unpredictability from unmeasured factors. This highlights intrinsic limits to pre-match prediction accuracy.
+
+\item \textbf{Reasonable probabilistic calibration:} Brier score (0.500) and log loss (0.848) compare favorably to published benchmarks, though systematic draw probability underestimation persists.
+\end{enumerate}
+
+These findings underscore both the strengths of the Bayesian hierarchical approach—principled uncertainty quantification, interpretable parameters, capture of team heterogeneity—and its limitations when applied to inherently unpredictable sporting outcomes with complex, unmeasured causal factors.

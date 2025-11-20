@@ -1,0 +1,167 @@
+\begin{thebibliography}{}
+
+\bibitem[Abril-Pla et~al., 2023]{abril2023pymc}
+Abril-Pla, O., Andreani, V., Carroll, C., Dong, L., Fonnesbeck, C.~J.,
+  Kochurov, M., Kumar, R., Lao, J., Luhmann, C.~C., Martin, O.~A., Osthege, M.,
+  Vieira, R., Wiecki, T., and Zinkov, R. (2023).
+\newblock {PyMC}: Probabilistic programming in python.
+\newblock {\em PeerJ Computer Science}, 9:e1516.
+
+\bibitem[Baio and Blangiardo, 2010]{baio2010bayesian}
+Baio, G. and Blangiardo, M. (2010).
+\newblock Bayesian hierarchical model for the prediction of football results.
+\newblock {\em Journal of Applied Statistics}, 37(2):253--264.
+
+\bibitem[Betancourt, 2017]{betancourt2017conceptual}
+Betancourt, M. (2017).
+\newblock A conceptual introduction to hamiltonian monte carlo.
+\newblock {\em arXiv preprint arXiv:1701.02434}.
+
+\bibitem[Betancourt and Girolami, 2015]{betancourt2015hamiltonian}
+Betancourt, M. and Girolami, M. (2015).
+\newblock Hamiltonian monte carlo for hierarchical models.
+\newblock {\em Current Trends in Bayesian Methodology with Applications},
+  79(30):2--4.
+
+\bibitem[Constantinou and Fenton, 2012a]{constantinou2012solving}
+Constantinou, A.~C. and Fenton, N.~E. (2012a).
+\newblock Solving the problem of inadequate scoring rules for assessing
+  probabilistic football forecast models.
+\newblock {\em Journal of Quantitative Analysis in Sports}, 8(1).
+
+\bibitem[Constantinou and Fenton, 2012b]{constantinou2018solving}
+Constantinou, A.~C. and Fenton, N.~E. (2012b).
+\newblock Solving the problem of inadequate scoring rules for assessing
+  probabilistic football forecast models.
+\newblock {\em Journal of Quantitative Analysis in Sports}, 8(1):1--14.
+
+\bibitem[Constantinou and Fenton, 2012c]{constantinou2012pi}
+Constantinou, A.~C. and Fenton, N.~E. (2012c).
+\newblock Solving the problem of inadequate scoring rules for assessing
+  probabilistic football forecast models.
+\newblock {\em Journal of Quantitative Analysis in Sports}, 8(1):1--14.
+
+\bibitem[DeGroot and Fienberg, 1983]{degroot1983comparison}
+DeGroot, M.~H. and Fienberg, S.~E. (1983).
+\newblock The comparison and evaluation of forecasters.
+\newblock {\em Journal of the Royal Statistical Society: Series D (The
+  Statistician)}, 32(1-2):12--22.
+
+\bibitem[Der~Kiureghian and Ditlevsen, 2009]{der2009aleatory}
+Der~Kiureghian, A. and Ditlevsen, O. (2009).
+\newblock Aleatory or epistemic? does it matter?
+\newblock {\em Structural Safety}, 31(2):105--112.
+
+\bibitem[Dixon and Coles, 1997]{Dixon1997}
+Dixon, M.~J. and Coles, S.~G. (1997).
+\newblock Modelling association football scores and inefficiencies in the
+  football betting market.
+\newblock {\em Journal of the Royal Statistical Society: Series C (Applied
+  Statistics)}, 46(2):265--280.
+
+\bibitem[Egidi et~al., 2018]{egidi2018combining}
+Egidi, L., Pauli, F., and Torelli, N. (2018).
+\newblock Combining historical data and bookmakers' odds in modelling football
+  scores.
+\newblock {\em Statistical Modelling}, 18(5-6):436--459.
+
+\bibitem[Gelman et~al., 2013]{gelman2013bayesian}
+Gelman, A., Carlin, J.~B., Stern, H.~S., Dunson, D.~B., Vehtari, A., and Rubin,
+  D.~B. (2013).
+\newblock {\em Bayesian Data Analysis}.
+\newblock CRC Press, 3 edition.
+
+\bibitem[Gelman and Hill, 2006]{gelman2006data}
+Gelman, A. and Hill, J. (2006).
+\newblock {\em Data Analysis Using Regression and Multilevel/Hierarchical
+  Models}.
+\newblock Cambridge University Press.
+
+\bibitem[Gelman et~al., 2008]{gelman2008weakly}
+Gelman, A., Jakulin, A., Pittau, M.~G., Su, Y.-S., et~al. (2008).
+\newblock A weakly informative default prior distribution for logistic and
+  other regression models.
+\newblock {\em The Annals of Applied Statistics}, 2(4):1360--1383.
+
+\bibitem[Gelman et~al., 1996]{gelman1996posterior}
+Gelman, A., Meng, X.-L., and Stern, H. (1996).
+\newblock Posterior predictive assessment of model fitness via realized
+  discrepancies.
+\newblock {\em Statistica Sinica}, pages 733--760.
+
+\bibitem[Gelman et~al., 2020]{gelman2020bayesian}
+Gelman, A., Vehtari, A., Simpson, D., Margossian, C.~C., Carpenter, B., Yao,
+  Y., Kennedy, L., Gabry, J., B{\"u}rkner, P.-C., and Modr{\'a}k, M. (2020).
+\newblock Bayesian workflow.
+\newblock {\em arXiv preprint arXiv:2011.01808}.
+
+\bibitem[Hoffman and Gelman, 2014]{hoffman2014no}
+Hoffman, M.~D. and Gelman, A. (2014).
+\newblock The no-u-turn sampler: Adaptively setting path lengths in hamiltonian
+  monte carlo.
+\newblock {\em Journal of Machine Learning Research}, 15(1):1593--1623.
+
+\bibitem[Hub{\'a}{\v{c}}ek et~al., 2019]{hubacek2019deep}
+Hub{\'a}{\v{c}}ek, O., {\v{S}}ourek, G., and {\v{Z}}elezn{\'y}, F. (2019).
+\newblock Deep learning for analysing sport players' performance.
+\newblock {\em arXiv preprint arXiv:1812.05368}.
+
+\bibitem[H{\"u}llermeier and Waegeman, 2021]{hullermeier2021aleatoric}
+H{\"u}llermeier, E. and Waegeman, W. (2021).
+\newblock Aleatoric and epistemic uncertainty in machine learning: An
+  introduction to concepts and methods.
+\newblock {\em Machine Learning}, 110(3):457--506.
+
+\bibitem[Karlis and Ntzoufras, 2003]{karlis2003analysis}
+Karlis, D. and Ntzoufras, I. (2003).
+\newblock Analysis of sports data by using bivariate poisson models.
+\newblock {\em Journal of the Royal Statistical Society: Series D (The
+  Statistician)}, 52(3):381--393.
+
+\bibitem[Karlis and Ntzoufras, 2009]{karlis2009bayesian}
+Karlis, D. and Ntzoufras, I. (2009).
+\newblock Bayesian modelling of football outcomes: using the skellam's
+  distribution for the goal difference.
+\newblock {\em IMA Journal of Management Mathematics}, 20(2):133--145.
+
+\bibitem[Kiureghian and Ditlevsen, 2009]{kiureghian2009aleatory}
+Kiureghian, A.~D. and Ditlevsen, O. (2009).
+\newblock Aleatory or epistemic? does it matter?
+\newblock {\em Structural Safety}, 31(2):105--112.
+
+\bibitem[Maher, 1982]{maher1982modelling}
+Maher, M.~J. (1982).
+\newblock Modelling association football scores.
+\newblock {\em Statistica Neerlandica}, 36(3):109--118.
+
+\bibitem[Papaspiliopoulos et~al., 2007]{papaspiliopoulos2007general}
+Papaspiliopoulos, O., Roberts, G.~O., and Sk{\"o}ld, M. (2007).
+\newblock A general framework for the parametrization of hierarchical models.
+\newblock {\em Statistical Science}, pages 59--73.
+
+\bibitem[Rue and Salvesen, 2000]{rue2000prediction}
+Rue, H. and Salvesen, {\O}. (2000).
+\newblock Prediction and retrospective analysis of soccer matches in a league.
+\newblock {\em Journal of the Royal Statistical Society: Series D (The
+  Statistician)}, 49(3):399--418.
+
+\bibitem[Tax and Joustra, 2015]{tax2015predicting}
+Tax, N. and Joustra, Y. (2015).
+\newblock Predicting the dutch football competition using public data: A
+  machine learning approach.
+\newblock {\em Transactions on Knowledge and Data Engineering}, 10:1.
+
+\bibitem[Vehtari et~al., 2021]{vehtari2021rank}
+Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., and B{\"u}rkner, P.-C.
+  (2021).
+\newblock Rank-normalization, folding, and localization: An improved $\hat{R}$
+  for assessing convergence of mcmc.
+\newblock {\em Bayesian Analysis}, 16(2):667--718.
+
+\bibitem[Yao et~al., 2018]{yao2018using}
+Yao, Y., Vehtari, A., Simpson, D., and Gelman, A. (2018).
+\newblock Using stacking to average bayesian predictive distributions (with
+  discussion).
+\newblock {\em Bayesian Analysis}, 13(3):917--1007.
+
+\end{thebibliography}

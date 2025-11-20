@@ -1,0 +1,14 @@
+Model Performance Metrics
+==================================================
+Overall Accuracy: 0.6019
+Home Win Accuracy: 0.8384
+Draw Accuracy: 0.1061
+Away Win Accuracy: 0.6197
+Brier Score: 0.5004
+Log Loss: 0.8483
+Epistemic Uncertainty: 0.0117
+Aleatoric Uncertainty: 0.8894
+Total Uncertainty: 0.9011
+Mean R-hat (beta): 1.0003
+Min ESS bulk (beta): 5621
+Min ESS tail (beta): 4534

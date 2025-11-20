@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+
+% Essential packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage[authoryear]{natbib}
+
+\title{Bayesian Hierarchical Modeling for Football Match Prediction:\\Comprehensive Results and Analysis}
+\author{EPL Match Outcome Prediction Study}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document presents comprehensive results from a Bayesian hierarchical multinomial logistic regression model applied to English Premier League match outcome prediction. The analysis encompasses 751 matches from August 2016 to December 2018, employing a three-level hierarchical structure capturing population-level hyperparameters, team-specific random effects, and match-level predictions. Following a rigorous Bayesian workflow including prior predictive checks, MCMC inference with exhaustive convergence diagnostics, posterior predictive checks, and uncertainty quantification, the model achieved 60.2\% overall accuracy with perfect convergence diagnostics (mean $\hat{R} = 1.0003$, zero divergences). While home win prediction excelled (83.8\% recall), draw prediction remained challenging (10.6\% recall). Uncertainty decomposition revealed that aleatoric uncertainty dominates (98.7\% of total), highlighting fundamental limits to pre-match prediction accuracy. The hierarchical structure successfully captured meaningful between-team heterogeneity, with away team characteristics emerging as the strongest predictors of match outcomes.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\input{COMPREHENSIVE_RESULTS_WITH_FIGURES}
+
+\section{Discussion}
+
+The comprehensive Bayesian analysis revealed both the promise and limitations of hierarchical modeling for football outcome prediction. The model's strengths—rigorous uncertainty quantification, interpretable parameters, and capture of team-level heterogeneity—demonstrate the value of Bayesian methods for sports analytics. However, the dominance of aleatoric uncertainty (98.7\%) underscores that substantial outcome variability remains fundamentally unpredictable from pre-match statistics alone.
+
+Future work should explore: (1) temporal dynamics through time-varying coefficient models, (2) richer feature sets incorporating player-level statistics and tactical formations, (3) alternative likelihood specifications for improved draw calibration, (4) out-of-sample validation on subsequent seasons, and (5) ensemble methods combining Bayesian and machine learning approaches.
+
+\section{Conclusion}
+
+This study demonstrated a comprehensive Bayesian workflow for hierarchical modeling of football match outcomes. The model achieved meaningful predictive performance (60.2\% accuracy) while providing principled uncertainty quantification. Perfect MCMC convergence diagnostics and extensive posterior predictive checks confirmed the reliability of inference. The analysis highlighted both the value of hierarchical structures for capturing team heterogeneity and the fundamental limitations imposed by high aleatoric uncertainty in sporting outcomes. These findings contribute to the growing literature on Bayesian methods in sports analytics while honestly acknowledging the irreducible unpredictability inherent in competitive football.
+
+\section{References}
+
+\begin{thebibliography}{99}
+
+\bibitem{baio2010bayesian}
+Baio, G., \& Blangiardo, M. (2010).
+\textit{Bayesian hierarchical model for the prediction of football results}.
+Journal of Applied Statistics, 37(2), 253--264.
+
+\bibitem{betancourt2015hamiltonian}
+Betancourt, M., \& Girolami, M. (2015).
+\textit{Hamiltonian Monte Carlo for hierarchical models}.
+Current Trends in Bayesian Methodology with Applications, 79--101.
+
+\bibitem{constantinou2012pi}
+Constantinou, A. C., \& Fenton, N. E. (2012).
+\textit{Solving the problem of inadequate scoring rules for assessing probabilistic football forecast models}.
+Journal of Quantitative Analysis in Sports, 8(1).
+
+\bibitem{der2009aleatory}
+Der Kiureghian, A., \& Ditlevsen, O. (2009).
+\textit{Aleatory or epistemic? Does it matter?}
+Structural Safety, 31(2), 105--112.
+
+\bibitem{Dixon1997}
+Dixon, M. J., \& Coles, S. G. (1997).
+\textit{Modelling association football scores and inefficiencies in the football betting market}.
+Journal of the Royal Statistical Society: Series C (Applied Statistics), 46(2), 265--280.
+
+\bibitem{gelman2013bayesian}
+Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., \& Rubin, D. B. (2013).
+\textit{Bayesian Data Analysis} (3rd ed.).
+Chapman and Hall/CRC.
+
+\bibitem{hoffman2014no}
+Hoffman, M. D., \& Gelman, A. (2014).
+\textit{The No-U-Turn sampler: Adaptively setting path lengths in Hamiltonian Monte Carlo}.
+Journal of Machine Learning Research, 15(1), 1593--1623.
+
+\bibitem{karlis2003analysis}
+Karlis, D., \& Ntzoufras, I. (2003).
+\textit{Analysis of sports data by using bivariate Poisson models}.
+Journal of the Royal Statistical Society: Series D (The Statistician), 52(3), 381--393.
+
+\bibitem{pollard2008home}
+Pollard, R. (2008).
+\textit{Home advantage in football: A current review of an unsolved puzzle}.
+The Open Sports Sciences Journal, 1(1), 12--14.
+
+\bibitem{vehtari2021rank}
+Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., \& Bürkner, P. C. (2021).
+\textit{Rank-normalization, folding, and localization: An improved $\hat{R}$ for assessing convergence of MCMC}.
+Bayesian Analysis, 16(2), 667--718.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Supplementary Tables and Figures}
+
+All analysis code, data, and supplementary materials are available at:\\
+\texttt{results/tables/} (10 comprehensive CSV tables)\\
+\texttt{results/figures/} (11 publication-quality figures)\\
+\texttt{results/trace.nc} (posterior samples)\\
+\texttt{run\_comprehensive\_analysis.py} (reproducible analysis script)
+
+\subsection{Complete Results Tables}
+
+\begin{itemize}
+\item Table S1: Data Summary (results/tables/01\_data\_summary.csv)
+\item Table S2: Model Specification (results/tables/02\_model\_specification.csv)
+\item Table S3: Prior Predictive Check (results/tables/03\_prior\_predictive\_check.csv)
+\item Table S4: Convergence Diagnostics (results/tables/04\_convergence\_diagnostics.csv)
+\item Table S5: Hyperparameter Estimates (results/tables/05\_hyperparameter\_estimates.csv)
+\item Table S6: Feature Coefficients (results/tables/06\_feature\_coefficients.csv)
+\item Table S7: Team Effects (results/tables/07\_team\_effects.csv)
+\item Table S8: Posterior Predictive Check (results/tables/08\_posterior\_predictive\_check.csv)
+\item Table S9: Performance Metrics (results/tables/09\_performance\_metrics.csv)
+\item Table S10: Confusion Matrix (results/tables/10\_confusion\_matrix.csv)
+\end{itemize}
+
+\subsection{Complete Results Figures}
+
+\begin{itemize}
+\item Figure 1: Class Distribution (fig01\_class\_distribution.png)
+\item Figure 2: Confusion Matrix (fig02\_confusion\_matrix.png)
+\item Figure 3: Feature Importance (fig03\_feature\_importance.png)
+\item Figure 4: Feature Effects by Outcome (fig04\_feature\_effects\_by\_outcome.png)
+\item Figure 5: Hyperparameter Posteriors (fig05\_hyperparameter\_posteriors.png)
+\item Figure 6: MCMC Trace Plots (fig06\_trace\_plots.png)
+\item Figure 7: R-hat Diagnostic (fig07\_rhat\_diagnostic.png)
+\item Figure 8: Calibration Curves (fig08\_calibration\_curves.png)
+\item Figure 9: Posterior Predictive Check (fig09\_posterior\_predictive\_check.png)
+\item Figure 10: Uncertainty by Outcome (fig10\_uncertainty\_by\_outcome.png)
+\item Figure 11: Team Strength Estimates (fig11\_team\_strength\_estimates.png)
+\end{itemize}
+
+\end{document}

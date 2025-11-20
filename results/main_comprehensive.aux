@@ -1,0 +1,79 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{pollard2008home}
+\citation{betancourt2015hamiltonian}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Results}{2}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Dataset Characteristics}{2}{subsection.1.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Distribution of match outcomes across 751 EPL matches (2016-2018). Home wins constitute 47.8\% of outcomes, demonstrating the well-documented home advantage phenomenon.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:class_distribution}{{1}{2}{Distribution of match outcomes across 751 EPL matches (2016-2018). Home wins constitute 47.8\% of outcomes, demonstrating the well-documented home advantage phenomenon}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Model Specification and Prior Predictive Checks}{2}{subsection.1.2}\protected@file@percent }
+\citation{hoffman2014no}
+\citation{gelman2013bayesian}
+\citation{vehtari2021rank}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Prior Predictive Check: Comparison with Empirical Frequencies}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:prior_predictive}{{1}{3}{Prior Predictive Check: Comparison with Empirical Frequencies}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3}Posterior Inference and Convergence Diagnostics}{3}{subsection.1.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces MCMC Convergence Diagnostics by Parameter Group}}{3}{table.2}\protected@file@percent }
+\newlabel{tab:convergence}{{2}{3}{MCMC Convergence Diagnostics by Parameter Group}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.4}Posterior Parameter Estimates}{3}{subsection.1.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1.4.1}Population-Level Hyperparameters}{3}{subsubsection.1.4.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces MCMC trace plots for key parameters showing excellent mixing and stationarity across four parallel chains. No trends or systematic patterns are evident, confirming reliable posterior exploration.}}{4}{figure.2}\protected@file@percent }
+\newlabel{fig:trace_plots}{{2}{4}{MCMC trace plots for key parameters showing excellent mixing and stationarity across four parallel chains. No trends or systematic patterns are evident, confirming reliable posterior exploration}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1.4.2}Feature-Level Effects}{4}{subsubsection.1.4.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Distribution of $\hat  {R}$ statistics across all model parameters. All values are below the 1.01 threshold (red dashed line), with mean $\hat  {R} = 1.0003$ (green line), confirming excellent convergence.}}{5}{figure.3}\protected@file@percent }
+\newlabel{fig:rhat}{{3}{5}{Distribution of $\hat {R}$ statistics across all model parameters. All values are below the 1.01 threshold (red dashed line), with mean $\hat {R} = 1.0003$ (green line), confirming excellent convergence}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Posterior Estimates for Population-Level Hyperparameters}}{5}{table.3}\protected@file@percent }
+\newlabel{tab:hyperparameters}{{3}{5}{Posterior Estimates for Population-Level Hyperparameters}{table.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1.4.3}Team-Specific Random Effects}{5}{subsubsection.1.4.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Posterior distributions for population-level hyperparameters. The mean parameters ($\mu $) center near zero with wide distributions, while scale parameters ($\sigma $) show positive values indicating substantial between-team heterogeneity.}}{6}{figure.4}\protected@file@percent }
+\newlabel{fig:hyperparameters}{{4}{6}{Posterior distributions for population-level hyperparameters. The mean parameters ($\mu $) center near zero with wide distributions, while scale parameters ($\sigma $) show positive values indicating substantial between-team heterogeneity}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.5}Posterior Predictive Checks}{6}{subsection.1.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.6}Predictive Performance}{6}{subsection.1.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1.6.1}Classification Accuracy}{6}{subsubsection.1.6.1}\protected@file@percent }
+\citation{baio2010bayesian}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Feature importance rankings based on mean absolute coefficient across all outcome classes. Away team characteristics (ATGD, ATP) dominate, suggesting these metrics capture crucial information about match outcomes.}}{7}{figure.5}\protected@file@percent }
+\newlabel{fig:feature_importance}{{5}{7}{Feature importance rankings based on mean absolute coefficient across all outcome classes. Away team characteristics (ATGD, ATP) dominate, suggesting these metrics capture crucial information about match outcomes}{figure.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Feature Effect Sizes by Outcome Class (Posterior Means with 95\% Credible Intervals)}}{7}{table.4}\protected@file@percent }
+\newlabel{tab:feature_effects}{{4}{7}{Feature Effect Sizes by Outcome Class (Posterior Means with 95\% Credible Intervals)}{table.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1.6.2}Probabilistic Calibration and Scoring Rules}{7}{subsubsection.1.6.2}\protected@file@percent }
+\citation{constantinou2012pi}
+\citation{der2009aleatory}
+\citation{Dixon1997}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Feature coefficient estimates by outcome class with 95\% credible intervals (error bars). Different outcome classes show distinct feature effects, with ATGD exhibiting strong opposing effects for home wins (negative) vs away wins (positive).}}{8}{figure.6}\protected@file@percent }
+\newlabel{fig:feature_effects}{{6}{8}{Feature coefficient estimates by outcome class with 95\% credible intervals (error bars). Different outcome classes show distinct feature effects, with ATGD exhibiting strong opposing effects for home wins (negative) vs away wins (positive)}{figure.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Confusion Matrix for Match Outcome Predictions}}{8}{table.5}\protected@file@percent }
+\newlabel{tab:confusion_matrix}{{5}{8}{Confusion Matrix for Match Outcome Predictions}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.7}Uncertainty Quantification}{8}{subsection.1.7}\protected@file@percent }
+\citation{karlis2003analysis}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Top 10 teams ranked by home ability with posterior estimates and standard deviations (error bars) for home ability, away ability, and home advantage. Strongest teams show positive effects across all dimensions.}}{9}{figure.7}\protected@file@percent }
+\newlabel{fig:team_strength}{{7}{9}{Top 10 teams ranked by home ability with posterior estimates and standard deviations (error bars) for home ability, away ability, and home advantage. Strongest teams show positive effects across all dimensions}{figure.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.8}Limitations and Model Adequacy}{9}{subsection.1.8}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Posterior predictive check comparing observed outcome counts (solid bars) with mean predicted counts (striped bars). The model accurately reproduces aggregate outcome frequencies.}}{10}{figure.8}\protected@file@percent }
+\newlabel{fig:posterior_predictive}{{8}{10}{Posterior predictive check comparing observed outcome counts (solid bars) with mean predicted counts (striped bars). The model accurately reproduces aggregate outcome frequencies}{figure.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.9}Summary of Key Findings}{10}{subsection.1.9}\protected@file@percent }
+\bibcite{baio2010bayesian}{{1}{}{{}}{{}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Confusion matrix heatmap showing prediction patterns. The model excels at identifying home wins (301/359) but struggles with draws (19/179), often misclassifying them as home wins (116).}}{11}{figure.9}\protected@file@percent }
+\newlabel{fig:confusion_matrix}{{9}{11}{Confusion matrix heatmap showing prediction patterns. The model excels at identifying home wins (301/359) but struggles with draws (19/179), often misclassifying them as home wins (116)}{figure.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Discussion}{11}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Conclusion}{11}{section.3}\protected@file@percent }
+\bibcite{betancourt2015hamiltonian}{{2}{}{{}}{{}}}
+\bibcite{constantinou2012pi}{{3}{}{{}}{{}}}
+\bibcite{der2009aleatory}{{4}{}{{}}{{}}}
+\bibcite{Dixon1997}{{5}{}{{}}{{}}}
+\bibcite{gelman2013bayesian}{{6}{}{{}}{{}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Calibration curves by outcome class. Home and away win predictions show reasonable calibration (close to diagonal), while draw predictions exhibit systematic underestimation.}}{12}{figure.10}\protected@file@percent }
+\newlabel{fig:calibration}{{10}{12}{Calibration curves by outcome class. Home and away win predictions show reasonable calibration (close to diagonal), while draw predictions exhibit systematic underestimation}{figure.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Epistemic uncertainty by true outcome. Draw predictions exhibit highest uncertainty, consistent with poor classification performance and limited sample size (n=179).}}{12}{figure.11}\protected@file@percent }
+\newlabel{fig:uncertainty}{{11}{12}{Epistemic uncertainty by true outcome. Draw predictions exhibit highest uncertainty, consistent with poor classification performance and limited sample size (n=179)}{figure.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}References}{12}{section.4}\protected@file@percent }
+\bibcite{hoffman2014no}{{7}{}{{}}{{}}}
+\bibcite{karlis2003analysis}{{8}{}{{}}{{}}}
+\bibcite{pollard2008home}{{9}{}{{}}{{}}}
+\bibcite{vehtari2021rank}{{10}{}{{}}{{}}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Supplementary Tables and Figures}{13}{appendix.A}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Complete Results Tables}{13}{subsection.A.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Complete Results Figures}{13}{subsection.A.2}\protected@file@percent }
+\providecommand\NAT@force@numbers{}\NAT@force@numbers
+\gdef \@abspage@last{14}

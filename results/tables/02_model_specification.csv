@@ -1,0 +1,6 @@
+Component,Description
+Population Hyperparameters,"μ_home, σ_home, μ_away, σ_away, μ_ha, σ_ha (6 params)"
+Team-Specific Effects,"Home ability, Away ability, Home advantage × 44 teams (132 params)"
+Feature Coefficients (β),57 features × 3 outcome classes (171 params)
+Intercepts,3 outcome-specific intercepts
+Total Parameters,312 parameters

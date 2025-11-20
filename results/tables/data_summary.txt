@@ -1,0 +1,9 @@
+Dataset Summary
+==================================================
+Total Matches: 751
+Home Wins: 359
+Draws: 179
+Away Wins: 213
+Number of Teams: 44
+Features: 8
+Date Range: 2016-08-13 to 2018-12-03

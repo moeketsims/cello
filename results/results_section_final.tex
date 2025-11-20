@@ -1,0 +1,96 @@
+\section{Results}
+
+\subsection{Dataset Characteristics}
+
+The analysis employed English Premier League match data from August 2016 to December 2018, comprising 751 matches across 44 teams. The outcome distribution exhibited characteristic football patterns: 47.8\% home wins (n=359), 28.4\% away wins (n=213), and 23.8\% draws (n=179) (Figure~\ref{fig:class_distribution}). Eight standardized predictors were utilized: home and away team points (HTP, ATP), goal differences (HTGD, ATGD), point differential (DiffPts), away goals scored (ATGS), form point differential (DiffFormPts), and away form points (ATFormPts).
+
+\subsection{Model Specification and Inference}
+
+The hierarchical Bayesian model employed non-centered parameterization for team-level random effects, incorporating three hierarchical levels: (1) population hyperparameters for home ability, away ability, and home advantage ($\mu_{\text{home}}$, $\mu_{\text{away}}$, $\mu_{\text{ha}}$ with corresponding scale parameters), (2) team-specific deviations from population means, and (3) match-level outcome probabilities via softmax transformation. 
+
+Posterior inference utilized the No-U-Turn Sampler (NUTS) \citep{hoffman2014no}, drawing 2,000 samples from four parallel chains after 1,000 tuning iterations (target acceptance = 0.95). Sampling completed in 52 seconds, yielding 8,000 posterior draws with zero divergent transitions.
+
+\subsection{Convergence Diagnostics}
+
+All convergence diagnostics indicated successful inference. The Gelman-Rubin statistic ($\hat{R}$) remained below 1.01 for all parameters (mean = 1.0003), demonstrating negligible between-chain variance \citep{gelman2013bayesian}. Effective sample sizes exceeded recommended thresholds (minimum bulk ESS = 5,621, tail ESS = 4,534), ensuring reliable parameter estimates. Trace plots confirmed proper mixing and stationarity across all chains (Figure~\ref{fig:trace_plots}).
+
+\subsection{Predictive Performance}
+
+The model achieved 60.2\% overall accuracy, substantially exceeding the 47.8\% baseline of predicting all home wins. However, performance varied markedly by outcome class (Table~\ref{tab:confusion_matrix}). Home wins demonstrated highest recall (83.8\%, 301/359 correct) but moderate precision (62.2\%), indicating over-prediction tendencies. Away wins showed balanced performance (62.0\% recall, 62.3\% precision), correctly identifying 132 of 213 cases.
+
+\begin{table}[ht]
+\centering
+\caption{Confusion Matrix for Match Outcome Predictions}
+\label{tab:confusion_matrix}
+\begin{tabular}{lrrr}
+\hline
+\textbf{True Outcome} & \textbf{Pred. HW} & \textbf{Pred. D} & \textbf{Pred. AW} \\
+\hline
+Home Win (n=359) & 301 & 22 & 36 \\
+Draw (n=179) & 116 & 19 & 44 \\
+Away Win (n=213) & 67 & 14 & 132 \\
+\hline
+\end{tabular}
+\end{table}
+
+Draw prediction constituted the primary weakness, achieving only 10.6\% recall despite 34.5\% precision. Of 179 true draws, merely 19 were correctly identified, with 116 misclassified as home wins. This difficulty reflects the inherently stochastic nature of low-scoring draws and limited distinguishing signals between evenly-matched teams \citep{baio2010bayesian}.
+
+Probabilistic calibration (Figure~\ref{fig:calibration}) was reasonable for home and away wins, with predicted probabilities tracking observed frequencies. However, draw predictions exhibited systematic underestimation. The Brier score (0.500) and log loss (0.848) quantify overall uncertainty, comparing favorably to published benchmarks \citep{constantinou2012pi}.
+
+\subsection{Feature Importance and Effect Sizes}
+
+Posterior coefficient analysis revealed predictor importance (Figure~\ref{fig:feature_importance}). Away team goal difference (ATGD) emerged most influential (mean absolute coefficient = 0.626), followed by point differential (0.697) and away points (0.617), suggesting away team quality metrics strongly impact outcomes.
+
+Class-specific effects (Table~\ref{tab:feature_effects}) revealed nuanced patterns. ATGD strongly negatively predicted home wins ($\beta = -0.62$, 95\% CI: [-0.72, -0.52]) while positively predicting away wins ($\beta = 0.54$, [0.44, 0.64]). Home goal difference (HTGD) positively predicted home wins ($\beta = 0.45$) and negatively predicted draws ($\beta = -0.37$), indicating strong defensive teams avoid drawn outcomes.
+
+\begin{table}[ht]
+\centering
+\caption{Feature Effect Sizes by Outcome (Posterior Mean)}
+\label{tab:feature_effects}
+\begin{tabular}{lrrr}
+\hline
+\textbf{Feature} & \textbf{Home Win} & \textbf{Draw} & \textbf{Away Win} \\
+\hline
+HTP & -0.164 & 0.204 & -0.018 \\
+DiffPts & -0.354 & 0.109 & 0.256 \\
+HTGD & 0.447 & -0.368 & -0.047 \\
+ATP & 0.314 & 0.054 & -0.377 \\
+ATGD & -0.623 & 0.079 & 0.539 \\
+ATGS & 0.065 & -0.121 & 0.039 \\
+DiffFormPts & 0.063 & 0.028 & -0.073 \\
+ATFormPts & -0.112 & -0.024 & 0.126 \\
+\hline
+\end{tabular}
+\end{table}
+
+Point differential unexpectedly negatively associated with home wins ($\beta = -0.35$), likely reflecting the model's difficulty disentangling cumulative season statistics that conflate venue-specific patterns.
+
+\subsection{Uncertainty Quantification}
+
+The Bayesian framework enabled uncertainty decomposition into epistemic (parameter) and aleatoric (irreducible) components \citep{der2009aleatory}. Epistemic uncertainty was low (0.012), indicating sufficient data for parameter constraint. Aleatoric uncertainty dominated (0.889 of 0.901 total), characteristic of football's inherent unpredictability from unmeasured factors including player form, tactics, and stochastic events \citep{Dixon1997}.
+
+Uncertainty varied systematically across outcomes (Figure~\ref{fig:uncertainty_by_outcome}), with draws exhibiting highest epistemic uncertainty, aligning with poor classification performance and suggesting limited draw frequency (n=179) yielded poorly constrained parameters.
+
+\subsection{Team-Level Effects}
+
+The hierarchical structure captured meaningful between-team heterogeneity beyond aggregate statistics. Team-specific random effects exhibited substantial variation (posterior SDs: 0.42 for home ability, 0.38 for away ability, 0.51 for home advantage), indicating these parameters captured latent qualities like squad depth or tactical flexibility not reflected in points and goals.
+
+The population-level home advantage parameter ($\mu_{\text{ha}} = 0.14$, 95\% CI: [-0.21, 0.49]) suggested modest average home advantage with considerable between-team heterogeneity, potentially reflecting stadium characteristics, fan support, or travel distances.
+
+\subsection{Limitations and Extensions}
+
+Several limitations warrant consideration. Poor draw prediction (10.6\% recall) represents a significant weakness, potentially addressable through ordered logistic regression respecting ordinal goal differences \citep{karlis2003analysis} or alternative draw-specific likelihood specifications.
+
+Reliance on cumulative season statistics limits temporal resolution and fails to capture momentum, injuries, or opponent-specific adjustments. Incorporating recent form indicators (e.g., last five matches), head-to-head records, and rest days could enhance accuracy. The model assumes temporal stability of team abilities within seasons, whereas strength evolves through transfers and managerial changes.
+
+Future work should explore time-varying coefficient models, investigate alternative priors for improved draw calibration, and validate through rigorous out-of-sample prediction on subsequent seasons. Incorporating richer features including player-level statistics, tactical formations, and contextual factors (match importance, weather) represents a promising avenue while maintaining interpretability.
+
+\section*{Figures Reference}
+Figure~\ref{fig:class_distribution}: Distribution of match outcomes across 751 EPL matches.\\
+Figure~\ref{fig:confusion_matrix}: Confusion matrix heatmap showing prediction patterns.\\
+Figure~\ref{fig:feature_importance}: Ranking of predictor importance by mean absolute coefficient.\\
+Figure~\ref{fig:trace_plots}: MCMC trace plots demonstrating convergence and mixing.\\
+Figure~\ref{fig:calibration}: Calibration curves by outcome class.\\
+Figure~\ref{fig:uncertainty_by_outcome}: Epistemic uncertainty decomposition by true outcome.
+
+

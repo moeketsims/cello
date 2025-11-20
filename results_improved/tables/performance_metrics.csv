@@ -1,0 +1,15 @@
+Metric,Value
+Overall Accuracy,0.532
+Baseline Accuracy,0.474
+Improvement,0.058
+HW Precision,0.542
+HW Recall,0.802
+HW F1,0.647
+Draw Precision,0.000
+Draw Recall,0.000
+Draw F1,0.000
+AW Precision,0.531
+AW Recall,0.553
+AW F1,0.542
+Brier Score,0.1994
+Log Loss,0.9947

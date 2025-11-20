@@ -1,0 +1,48 @@
+\section{Methods}
+
+\subsection{Data and Features}
+
+We analyze 751 English Premier League matches (August 2016--December 2018) across 44 teams. Match outcomes $y_i \in \{0, 1, 2\}$ represent home win (47.8\%), draw (23.8\%), and away win (28.4\%). Eight z-score standardized predictors were employed: home/away team points (HTP, ATP), goal differences (HTGD, ATGD), point differential (DiffPts), away goals scored (ATGS), and form-based metrics (DiffFormPts, ATFormPts).
+
+\subsection{Hierarchical Model Specification}
+
+We specify a three-level Bayesian hierarchical multinomial logistic regression. Match outcome $i$ between home team $h[i]$ and away team $a[i]$ follows:
+\begin{align}
+y_i \mid \bm{\pi}_i &\sim \text{Categorical}(\bm{\pi}_i) \label{eq:likelihood}\\
+\pi_{ik} &= \frac{\exp(\eta_{ik})}{\sum_{k'=0}^{2} \exp(\eta_{ik'})} \quad \text{(softmax)} \label{eq:softmax}\\
+\eta_{ik} &= \alpha_k + \bm{x}_i^\top \bbeta_k + a_{h[i]}^{\text{home}} - a_{a[i]}^{\text{away}} + \delta_{h[i]} \label{eq:linear_predictor}
+\end{align}
+where $\alpha_k$ are outcome intercepts, $\bbeta_k$ are feature coefficients, $a_j^{\text{home/away}}$ are team abilities, and $\delta_j$ is team-specific home advantage.
+
+Team effects employ non-centered parameterization for computational efficiency \citep{betancourt2015hamiltonian}:
+\begin{align}
+a_j^{\text{home}} &= \mu_{\text{home}} + \sigma_{\text{home}} \cdot z_j^{\text{home}}, \quad z_j^{\text{home}} \sim \N(0, 1) \label{eq:ncp_home}\\
+a_j^{\text{away}} &= \mu_{\text{away}} + \sigma_{\text{away}} \cdot z_j^{\text{away}}, \quad z_j^{\text{away}} \sim \N(0, 1) \label{eq:ncp_away}\\
+\delta_j &= \mu_{\text{ha}} + \sigma_{\text{ha}} \cdot z_j^{\text{ha}}, \quad z_j^{\text{ha}} \sim \N(0, 1) \label{eq:ncp_ha}
+\end{align}
+
+Weakly informative priors were assigned \citep{gelman2008weakly}: $\mu_{\text{home}}, \mu_{\text{away}}, \mu_{\text{ha}} \sim \N(0, 1)$; $\sigma_{\text{home}}, \sigma_{\text{away}}, \sigma_{\text{ha}} \sim \text{Half-}\N(0, 0.5^2)$; $\beta_{kj} \sim \N(0, 1)$. Outcome intercepts used informative priors centered at empirical log-odds: $\alpha_k \sim \N(\tilde{\alpha}_k, 0.2^2)$ where $\tilde{\alpha}_k = \log(n_k/n_2)$, with away win as reference ($\alpha_2 = 0$). The model contains 312 parameters across three hierarchical levels.
+
+\subsection{Bayesian Workflow}
+
+\subsubsection{Prior Predictive Checks}
+We sampled 500 draws from the prior predictive distribution to verify priors generated plausible outcomes \citep{gelman2020bayesian}.
+
+\subsubsection{Posterior Inference}
+Posterior inference employed No-U-Turn Sampling (NUTS) \citep{hoffman2014no}: 4 chains, 2,000 draws each after 1,000 tuning iterations (8,000 total samples), target acceptance = 0.95. Convergence was assessed via: (1) potential scale reduction $\hat{R} < 1.01$ \citep{vehtari2021rank}, (2) effective sample size ESS $> 400$ per chain for bulk and tail, and (3) zero divergent transitions \citep{betancourt2017conceptual}. All analyses used PyMC v5.0 \citep{abril2023pymc}.
+
+\subsubsection{Posterior Predictive Checks}
+Model adequacy was evaluated by comparing observed outcomes to posterior predictive distributions, using chi-square discrepancy as the test statistic \citep{gelman1996posterior}.
+
+\subsection{Uncertainty Decomposition}
+
+Total predictive uncertainty was decomposed into epistemic and aleatoric components \citep{der2009aleatory}. For match $i$ with posterior probability samples $\{\pi_{ik}^{(s)}\}_{s=1}^S$:
+\begin{align}
+U_{\text{epistemic}}(i) &= \frac{1}{3}\sum_{k=0}^2 \Var_s[\pi_{ik}^{(s)}] \quad \text{(parameter uncertainty)} \\
+U_{\text{aleatoric}}(i) &= -\sum_{k=0}^2 \bar{\pi}_{ik} \log(\bar{\pi}_{ik}) \quad \text{(entropy, irreducible)}
+\end{align}
+where $\bar{\pi}_{ik} = S^{-1}\sum_s \pi_{ik}^{(s)}$. The epistemic proportion $\rho = \bar{U}_{\text{epistemic}} / (\bar{U}_{\text{epistemic}} + \bar{U}_{\text{aleatoric}})$ quantifies potential for accuracy improvement through better models or data.
+
+\subsection{Performance Evaluation}
+
+Predictions used posterior mean probabilities: $\hat{y}_i = \argmax_k \bar{\pi}_{ik}$. We report accuracy, per-class precision/recall/F1, confusion matrices, Brier score $\text{BS} = N^{-1}\sum_i \sum_k (\bar{\pi}_{ik} - \mathbb{1}_{y_i=k})^2$, and log loss $\text{LL} = -N^{-1}\sum_i \log(\bar{\pi}_{i,y_i})$. Calibration was assessed via reliability diagrams \citep{degroot1983comparison}.

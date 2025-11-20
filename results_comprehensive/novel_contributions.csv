@@ -1,0 +1,6 @@
+Contribution,Innovation,Benefit
+1. Bayesian Model Stacking,First application in football prediction,Model averaging for robust predictions
+2. Outcome-Specific Sub-Models,Specialized hierarchical models per outcome,Better capture outcome-specific patterns
+3. Outcome-Specific Features,Features engineered for HW/Draw/AW separately,Improved predictive power per class
+4. Full Uncertainty Quantification,Epistemic + aleatoric uncertainty decomposition,Quantify prediction confidence & limits
+5. Non-Centered Parameterization,Efficient MCMC sampling,Fast convergence (R-hat=1.00)
